@@ -10,7 +10,7 @@
 //   tags      technologies
 //   link      relative to the site root (e.g. '3d-view/') or a full URL
 //   linkLabel text of the card's link
-//   image     relative to the site root; replace the placeholder with a real picture
+//   image     relative to the site root: a 1280x720 (16:9) picture, or the placeholder
 //   date      when the project started (YYYY-MM-DD): "The most recent" order
 //   cool      position in "The coolest" order (1 = coolest)
 //   featured  shown on the home page too
@@ -35,7 +35,7 @@ window.SiteContent = {
             tags: ['Three.js', 'Blender', 'WebGL', 'JavaScript'],
             link: '3d-view/',
             linkLabel: 'Open the 3D view',
-            image: 'assets/projects/placeholder.svg',
+            image: 'assets/projects/3d-view.webp',
             date: '2026-10-10',
             cool: 1,
             featured: true
@@ -49,7 +49,7 @@ window.SiteContent = {
             tags: ['Python', 'Autoencoder', 'Jupyter', 'pytest'],
             link: 'https://github.com/JacopoSimonini/Anomaly_Detection',
             linkLabel: 'View on GitHub',
-            image: 'assets/projects/placeholder.svg',
+            image: 'assets/projects/anomaly-detection.webp',
             date: '2026-10-08',
             cool: 3,
             featured: true
@@ -77,7 +77,7 @@ window.SiteContent = {
             tags: ['C', 'Python', 'BlocksDS', 'Whisper', 'LLM APIs'],
             link: 'https://github.com/JacopoSimonini/DSChat',
             linkLabel: 'View on GitHub',
-            image: 'assets/projects/placeholder.svg',
+            image: 'assets/projects/dschat.webp',
             date: '2026-11-15',
             cool: 2,
             featured: false
@@ -91,7 +91,7 @@ window.SiteContent = {
             tags: ['Python', 'JavaScript', 'HTML & CSS'],
             link: 'https://github.com/JacopoSimonini/ecommerce',
             linkLabel: 'View on GitHub',
-            image: 'assets/projects/placeholder.svg',
+            image: 'assets/projects/ecommerce.webp',
             date: '2023-06-09',
             cool: 5,
             featured: false
@@ -105,7 +105,7 @@ window.SiteContent = {
             tags: ['C++', 'Google Test', 'CMake'],
             link: 'https://github.com/JacopoSimonini/toDoList',
             linkLabel: 'View on GitHub',
-            image: 'assets/projects/placeholder.svg',
+            image: 'assets/projects/todo-list.webp',
             date: '2024-10-10',
             cool: 6,
             featured: false
@@ -119,7 +119,7 @@ window.SiteContent = {
             tags: ['HTML', 'CSS', 'JavaScript'],
             link: 'https://github.com/JacopoSimonini/ppm-project',
             linkLabel: 'View on GitHub',
-            image: 'assets/projects/placeholder.svg',
+            image: 'assets/projects/mirrored-website.webp',
             date: '2023-04-21',
             cool: 7,
             featured: false
