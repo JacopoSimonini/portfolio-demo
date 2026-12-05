@@ -1,7 +1,7 @@
 /* 3D style: the neon street corner (see neon/neon.js). Everything is scoped to
    #neon-view and prefixed nv- so it never touches the other styles.
    Colours come from the site's variables (style.css), so the overlay follows
-   the same green accent, cards and light / dark theme as the other styles. */
+   the same accent colour, cards and light / dark theme as the other styles. */
 
 #neon-view {
     --nv-mono: 'IBM Plex Mono', ui-monospace, monospace;
@@ -21,7 +21,7 @@
 
 /* The page behind stays still while the street is shown; the dock stays on top.
    The scrollbar's room stays reserved, so the page keeps its width and the
-   centred dock doesn't jump sideways while its green thumb slides */
+   centred dock doesn't jump sideways while its accent thumb slides */
 html:has(> body.neon-active) {
     scrollbar-gutter: stable;
 }

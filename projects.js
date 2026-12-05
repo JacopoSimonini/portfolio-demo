@@ -1,5 +1,5 @@
 // Project cards, drawn from content.js.
-// Home: the featured projects in #featured-projects.
+// Home: the featured projects in #featured-projects, as small cards (picture, title, one line, link).
 // /projects: every project in #projects-list, ordered by the #sort-order select.
 (function () {
     'use strict';
@@ -17,8 +17,23 @@
 
     const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><polyline points="8 7 17 7 17 16"></polyline></svg>';
 
+    // The link at the bottom of a card (new tab for other sites)
+    const cardLink = (p) => `<a href="${esc(url(p.link))}" class="github-link"${isExternal(p.link) ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(p.linkLabel)} ${ARROW}</a>`;
+
+    // Small card for the home page: the full text and tags are on the projects page
+    function renderCompactCard(p) {
+        return `
+            <article class="project project-compact" id="project-${esc(p.id)}">
+                <img class="project-media" src="${esc(url(p.image))}" alt="${esc(p.title)} preview" loading="lazy" width="640" height="360">
+                <div class="project-card">
+                    <h3 class="project-card-title">${esc(p.title)}</h3>
+                    <p class="project-summary">${esc(p.tagline)}</p>
+                    <div class="project-card-foot">${cardLink(p)}</div>
+                </div>
+            </article>`;
+    }
+
     function renderProjectCard(p, { eyebrow = p.featured ? 'Featured' : '' } = {}) {
-        const external = isExternal(p.link);
         const fullId = `${p.id}-full`;
         return `
             <article class="project" id="project-${esc(p.id)}">
@@ -31,7 +46,7 @@
                     <ul class="project-tags" aria-label="Technologies">${p.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
                     <div class="project-card-foot">
                         <button type="button" class="read-more" aria-expanded="false" aria-controls="${esc(fullId)}">Read more</button>
-                        <a href="${esc(url(p.link))}" class="github-link"${external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(p.linkLabel)} ${ARROW}</a>
+                        ${cardLink(p)}
                     </div>
                 </div>
             </article>`;
@@ -56,8 +71,7 @@
     // Home page
     const featured = document.getElementById('featured-projects');
     if (featured) {
-        featured.innerHTML = projects.filter(p => p.featured).map(p => renderProjectCard(p)).join('');
-        wireReadMore(featured);
+        featured.innerHTML = projects.filter(p => p.featured).map(renderCompactCard).join('');
     }
 
     // Projects page

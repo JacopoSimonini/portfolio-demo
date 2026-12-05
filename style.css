@@ -8,35 +8,46 @@
 }
 
 :root {
-    /* Light Mode Variables */
-    --bg-color: #f8f9fa;
-    --text-color: #212529;
-    --accent-color: #228b22;
-    --secondary-text: #6c757d;
+    /* Light mode: warm paper greys, ink text and one deep teal accent */
+    --bg-color: #f7f7f5;
+    --text-color: #1c1f23;
+    --heading-color: #111315;
+    --body-text: #3c4148;      /* paragraphs */
+    --accent-color: #0f6b63;
+    --secondary-text: #5b6168;
     --card-bg: #ffffff;
-    --border-color: #dee2e6;
-    --shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    --border-color: #e3e4e1;
+    --shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 2px 8px rgba(16, 24, 40, 0.04);
     --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    --fill: #e9ecef;         /* quiet button background */
-    --accent-ink: #ffffff;   /* text on the accent color */
+    --fill: #eeefec;           /* quiet button background */
+    --accent-ink: #ffffff;     /* text on the accent color */
+    --dock-bg: rgba(247, 247, 245, 0.72);
+    --dock-line: rgba(17, 19, 21, 0.12);
+    --hover-wash: rgba(17, 19, 21, 0.06);
 }
 
 body.classic-dark {
-    /* Dark Mode Variables */
-    --bg-color: #0f1113;
-    --text-color: #e9ecef;
-    --accent-color: #adff2f;
-    --secondary-text: #adb5bd;
-    --card-bg: #1a1d20;
-    --border-color: #2c3036;
-    --fill: #262b2f;
-    --accent-ink: #000000;
+    /* Dark mode: charcoal surfaces, soft off-white text, a muted teal accent.
+       Every text colour passes WCAG AA on the background and the cards. */
+    --bg-color: #111316;
+    --text-color: #e6e7e9;
+    --heading-color: #f4f5f6;
+    --body-text: #b9bec4;
+    --accent-color: #5fb3a8;
+    --secondary-text: #9ba1a8;
+    --card-bg: #181b1f;
+    --border-color: #2a2e34;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --fill: #22262b;
+    --accent-ink: #0b1413;
+    --dock-bg: rgba(17, 19, 22, 0.72);
+    --dock-line: rgba(255, 255, 255, 0.1);
+    --hover-wash: rgba(255, 255, 255, 0.07);
 }
 
-/* Terminal view colours. Surfaces and the prompt green follow the variables
-   above (the light green is darkened a little so it stays readable on white);
-   the other syntax colours are fixed. All pass WCAG AA. Declared on body so
-   they follow the dark mode. */
+/* Terminal view colours. Surfaces follow the variables above; the syntax
+   colours are the terminal's own, muted so they sit with the site palette.
+   All pass WCAG AA. Declared on body so they follow the dark mode. */
 body {
     --font-term: 'JetBrains Mono', ui-monospace, 'Courier New', monospace;
     --t-bg: var(--bg-color);
@@ -44,7 +55,7 @@ body {
     --t-fg: var(--text-color);
     --t-dim: #5c636a;
     --t-line: var(--border-color);
-    --t-grn: color-mix(in srgb, var(--accent-color) 85%, #000);
+    --t-grn: #2e7d32;
     --t-cyn: #176f77;
     --t-yel: #7d5f0d;
     --t-mag: #8b3f8b;
@@ -53,7 +64,7 @@ body {
 
 body.classic-dark {
     --t-dim: var(--secondary-text);
-    --t-grn: var(--accent-color);
+    --t-grn: #7ec27a;
     --t-cyn: #56d4dd;
     --t-yel: #e3c46a;
     --t-mag: #d98fd9;
@@ -83,8 +94,8 @@ html:has(> body.classic-dark) {
 
 body {
     font-family: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-    color: #333;
-    background-color: #f9f9f9;
+    color: var(--text-color);
+    background-color: var(--bg-color);
     /*padding: 2rem;*/
     padding: 2rem 2rem 6rem 2rem;
     line-height: 1.6;
@@ -109,11 +120,11 @@ body {
     z-index: 1000; /* Ensures the dock stays on top of all other text/images */
 
     /* The Translucent Frosted Glass Effect (Light Mode Default) */
-    background: rgba(255, 255, 255, 0.4);
+    background: var(--dock-bg);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px); /* Safari support */
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); /* Soft drop shadow */
-    border: 1px solid rgba(255, 255, 255, 0.2); /* Subtle highlight border */
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12); /* Soft drop shadow */
+    border: 1px solid var(--dock-line);
 }
 
 /* --- Style Switch: [ Home | >_ | Retro ] (sub-pages use .nav-pill links instead) --- */
@@ -123,8 +134,8 @@ body {
     gap: 2px;
     padding: 3px;
     border-radius: 50px; /* Pill, like the rest of the dock */
-    background-color: #fff;
-    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2); /* Thin border */
+    background-color: var(--card-bg);
+    box-shadow: inset 0 0 0 1px var(--dock-line); /* Thin border */
 }
 
 .style-opt {
@@ -139,7 +150,7 @@ body {
     text-align: center;
     border-radius: 50px;
     background-color: transparent;
-    color: #333;
+    color: var(--text-color);
     font-family: inherit;
     font-size: 0.95rem;
     font-weight: bold;
@@ -153,20 +164,20 @@ body {
 .style-opt[data-view="retro"] { --opt-chars: 5; }     /* Retro */
 
 .style-opt:hover {
-    background-color: rgba(0, 0, 0, 0.08);
+    background-color: var(--hover-wash);
 }
 
 /* The active style is highlighted */
 .style-opt[aria-pressed="true"] {
     background-color: var(--accent-color);
-    color: #fff;
+    color: var(--accent-ink);
 }
 
 /* Sub-pages (projects/, 3d-view/): the same pill, with links back to the other pages */
 .nav-pill {
     padding: 9px 14px;
     border-radius: 50px;
-    color: #333;
+    color: var(--text-color);
     font-size: 0.95rem;
     font-weight: bold;
     text-decoration: none;
@@ -175,25 +186,12 @@ body {
 }
 
 .nav-pill:hover {
-    background-color: rgba(0, 0, 0, 0.08);
+    background-color: var(--hover-wash);
 }
 
 .nav-pill[aria-current="page"] {
     background-color: var(--accent-color);
-    color: #fff;
-}
-
-body.classic-dark .nav-pill {
-    color: #fff;
-}
-
-body.classic-dark .nav-pill:hover {
-    background-color: rgba(255, 255, 255, 0.18);
-}
-
-body.classic-dark .nav-pill[aria-current="page"] {
-    background-color: greenyellow;
-    color: #000;
+    color: var(--accent-ink);
 }
 
 .style-opt:focus-visible,
@@ -203,9 +201,9 @@ body.classic-dark .nav-pill[aria-current="page"] {
     outline-offset: 2px;
 }
 
-/* Sliding highlight: one green thumb behind the buttons slides to the chosen
+/* Sliding highlight: one accent thumb behind the buttons slides to the chosen
    style. script.js sets --thumb-x / --thumb-w and adds .has-thumb; without
-   JavaScript the active button keeps its own green background (above). */
+   JavaScript the active button keeps its own accent background (above). */
 .style-switch {
     position: relative;
 }
@@ -251,9 +249,9 @@ body.retro-active .minimal-footer {
 
 /* --- Theme Toggle Button --- */
 .theme-btn {
-    background-color: #fff;
-    color: #333;
-    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2); /* Thin border */
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    box-shadow: inset 0 0 0 1px var(--dock-line); /* Thin border */
     border: none;
     width: 42px;
     height: 42px;
@@ -262,11 +260,12 @@ body.retro-active .minimal-footer {
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: background-color 0.3s;
+    transition: background-color 0.3s, color 0.3s;
 }
 
 .theme-btn:hover {
     background-color: var(--accent-color);
+    color: var(--accent-ink);
 }
 
 .theme-btn svg {
@@ -278,40 +277,6 @@ body.retro-active .minimal-footer {
     display: none;
 }
 
-
-/* --- Classic View Dark Mode Overrides --- */
-body.classic-dark {
-    background-color: #121212;
-    color: #e0e0e0;
-}
-
-/* Lighten the text for headings and bold words */
-body.classic-dark #classic-view h1,
-body.classic-dark .content-section h2,
-body.classic-dark .clean-list li strong {
-    color: #ffffff;
-}
-
-/* Subtitles and paragraph text */
-body.classic-dark .content-section p,
-body.classic-dark .clean-list li {
-    color: #b0b0b0;
-}
-
-/* Lines and icons */
-body.classic-dark .content-section h2 {
-    border-bottom: 1px solid #333;
-}
-body.classic-dark .section-icon {
-    color: greenyellow;
-}
-
-/* Dark Mode Translucent Dock */
-body.classic-dark .nav-container {
-    background: rgba(0, 0, 0, 0.5); /* Dark see-through background */
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5); /* Stronger shadow for dark mode */
-    border: 1px solid rgba(255, 255, 255, 0.1); /* Faint white border for contrast */
-}
 
 /* Skills and Project tags (MODIFIED) */
 .skill-tag, .skill-tag1 {
@@ -331,59 +296,6 @@ body.classic-dark .nav-container {
     color: var(--accent-color);
     transform: translateY(-2px);
 }
-
-/* Classic view links */
-body.classic-dark #classic-view a:not(.btn):not(.contact-link) {
-    color: #f1f1f1; 
-    font-weight: bold;
-}
-
-body.classic-dark #classic-view a:not(.btn):not(.contact-link):hover {
-    color: greenyellow;
-}
-
-body.classic-dark .github-link {
-    color: #fff !important; 
-    font-weight: bold;
-}
-
-body.classic-dark .github-link:hover {
-    color: greenyellow !important;
-}
-
-body.classic-dark .theme-btn{
-    color: #fff;
-    background-color: #000;
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3);
-}
-
-body.classic-dark .theme-btn:hover{
-   
-    background-color: greenyellow;
-}
-
-/* Dark mode switch (minimal and terminal): black pill, neon-green active style */
-body.classic-dark .style-switch {
-    background-color: #000;
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3);
-}
-
-body.classic-dark .style-opt {
-    color: #fff;
-}
-
-body.classic-dark .style-opt:hover {
-    background-color: rgba(255, 255, 255, 0.18);
-}
-
-body.classic-dark .style-opt[aria-pressed="true"] {
-    background-color: greenyellow;
-    color: #000;
-}
-
-
-
-
 
 /* View Visibility Logic */
 .view {
@@ -424,14 +336,14 @@ body.classic-dark .style-opt[aria-pressed="true"] {
 .content-section h2 {
     font-size: 1.25rem;
     margin-bottom: 1rem;
-    border-bottom: 1px solid #ddd; /* Clean separator line */
+    border-bottom: 1px solid var(--border-color); /* Clean separator line */
     padding-bottom: 0.5rem;
-    color: #222;
+    color: var(--heading-color);
 }
 
 .content-section p {
     line-height: 1.7;
-    color: #444;
+    color: var(--body-text);
 }
 
 /* Skills Grid */
@@ -511,7 +423,7 @@ body.classic-dark .style-opt[aria-pressed="true"] {
     font-weight: 600;
     line-height: 1.05;
     letter-spacing: -0.025em;
-    color: #111;
+    color: var(--heading-color);
 }
 
 .hero-role {
@@ -597,15 +509,15 @@ body.classic-dark .style-opt[aria-pressed="true"] {
     font-size: 1.25rem;
     font-weight: 600;
     margin-bottom: 1rem;
-    border-bottom: 1px solid #ddd;
+    border-bottom: 1px solid var(--border-color);
     padding-bottom: 0.5rem;
-    color: #222;
+    color: var(--heading-color);
 }
 
 .section-icon {
-    width: 24px;
-    height: 24px;
-    color: green;
+    width: 22px;
+    height: 22px;
+    color: var(--accent-color);
 }
 
 /* --- Clean Lists for Education & Projects --- */
@@ -619,7 +531,7 @@ body.classic-dark .style-opt[aria-pressed="true"] {
     padding-left: 1.5rem; /* NEW: Pushes the text over to make room for the triangle */
     margin-bottom: 0.8rem;
     line-height: 1.6;
-    color: #444;
+    color: var(--body-text);
 }
 
 /* NEW: The Hollow Triangle Bullet */
@@ -628,32 +540,23 @@ body.classic-dark .style-opt[aria-pressed="true"] {
     position: absolute;
     left: 0;
     top: 1px; /* Tweaks vertical alignment so it perfectly centers with the text */
-    color: green; /* Dark grey for Light Mode */
+    color: var(--accent-color);
     font-size: 1rem;
     font-family: 'Courier New', Courier, monospace; /* Keeps it looking like a terminal */
     font-weight: bold;
 }
 
-/* Turns the list triangles neon green in Dark Mode */
-body.classic-dark .clean-list li::before {
-    color: greenyellow;
-}
-
 .clean-list li strong {
-    color: #111;
+    color: var(--heading-color);
 }
 
 /* --- Project cards (projects.js): a picture on top, joined to the card below it ---
-   Home shows the featured ones (the first one wide), projects/ shows them all */
+   projects/ shows them all; home shows the featured ones as small cards (below) */
 .featured-grid,
 .projects-list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
-}
-
-#featured-projects > .project:first-child {
-    grid-column: 1 / -1;
 }
 
 .project {
@@ -674,10 +577,6 @@ body.classic-dark .clean-list li::before {
     border: 1px solid var(--border-color);
     border-bottom: none;
     border-radius: 12px 12px 0 0;
-}
-
-#featured-projects > .project:first-child .project-media {
-    aspect-ratio: 21 / 9; /* the wide card keeps a lower picture */
 }
 
 .project-card {
@@ -808,6 +707,35 @@ body.classic-dark .clean-list li::before {
     background-color: var(--border-color);
 }
 
+/* Home: three small cards side by side (picture, title, one line, link) */
+.featured-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.project-compact .project-card {
+    gap: 6px;
+    padding: 12px 14px 12px;
+}
+
+.project-compact .project-card-title {
+    font-size: 0.975rem;
+}
+
+#classic-view .project-compact .project-summary {
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+.project-compact .project-card-foot {
+    padding-top: 8px;
+    border-top: none;
+}
+
+.project-compact .github-link {
+    font-size: 0.85rem !important;
+}
+
 /* "See all projects" under the "More projects" label */
 .all-projects-btn {
     margin-top: 0.25rem;
@@ -822,13 +750,17 @@ body.classic-dark .clean-list li::before {
 }
 
 @media (max-width: 640px) {
-    .featured-grid,
     .projects-list {
         grid-template-columns: minmax(0, 1fr);
     }
 
-    #featured-projects > .project:first-child .project-media {
-        aspect-ratio: 16 / 9;
+    /* Phones: one column, with a lower picture so the cards stay short */
+    .featured-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .project-compact .project-media {
+        aspect-ratio: 2.4 / 1;
     }
 }
 
@@ -955,18 +887,15 @@ body.classic-dark .clean-list li::before {
 
 /* Optional: Style the links in the classic view so they look clean too */
 #classic-view a:not(.btn):not(.contact-link) {
-    color: #1a1a1a;
+    color: var(--text-color);
     font-weight: bold;
     text-decoration: underline;
     text-underline-offset: 3px;
 }
 
-#classic-view a:not(.btn):not(.contact-link):hover {
-    color: green;
-}
-
+#classic-view a:not(.btn):not(.contact-link):hover,
 .github-link:hover {
-    color: green !important;
+    color: var(--accent-color) !important;
 }
 
 
@@ -1175,11 +1104,7 @@ body.classic-dark .clean-list li::before {
     margin-top: 4rem;
     margin-bottom: 2rem; /* Keeps it safely above the floating dock */
     font-size: 0.8125rem;
-    color: #888;
-}
-
-body.classic-dark .minimal-footer {
-    color: #8a8a8a; /* Dimmed, but still readable */
+    color: var(--secondary-text);
 }
 /**************************/
 
