@@ -63,7 +63,7 @@ window.SiteContent = {
             tags: ['MATLAB', 'QuaDRiGa', 'Wireless'],
             link: 'https://github.com/JacopoSimonini/simulate_drone',
             linkLabel: 'View on GitHub',
-            image: 'assets/projects/placeholder.svg',
+            image: 'assets/projects/ris-drone.webp',
             date: '2025-03-28',
             cool: 4,
             featured: true
