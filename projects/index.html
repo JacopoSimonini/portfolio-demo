@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects - Jacopo Simonini</title>
+
+    <meta name="description" content="Projects by Jacopo Simonini, Cybersecurity Master's student at the University of Padua: a 3D portfolio street, anomaly detection, a RIS-drone simulation and more.">
+    <meta name="author" content="Jacopo Simonini">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Projects - Jacopo Simonini">
+    <meta property="og:description" content="Projects by Jacopo Simonini, from a 3D neon street to audio anomaly detection and wireless simulations.">
+    <meta property="og:image" content="../user-icon.png?v=2">
+
+    <link rel="icon" type="image/png" href="../js.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+
+    <!-- ?v= : bump it after changing these files (same number as index.html) -->
+    <link rel="stylesheet" href="../style.css?v=16">
+</head>
+<body class="classic-dark">
+
+    <nav class="nav-container" aria-label="Site">
+        <button id="theme-toggle-btn" class="theme-btn" aria-label="Switch to light mode">
+            <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            <svg class="moon-icon hidden-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+
+        <div class="style-switch nav-links">
+            <a class="nav-pill" href="../">Home</a>
+            <a class="nav-pill" href="./" aria-current="page">Projects</a>
+        </div>
+    </nav>
+
+    <main id="projects-page" class="page">
+        <header class="page-head">
+            <a href="../" class="back-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                Home
+            </a>
+            <h1>Projects</h1>
+            <p class="page-intro">University work and things I built for fun, from a 3D street you can walk around to audio anomaly detection.</p>
+
+            <div class="sort-bar">
+                <label for="sort-order" class="sort-label">Order by</label>
+                <span class="sort-select">
+                    <select id="sort-order">
+                        <option value="recent">The most recent</option>
+                        <option value="cool">The coolest</option>
+                    </select>
+                </span>
+            </div>
+        </header>
+
+        <!-- Drawn by projects.js from content.js -->
+        <div class="projects-list" id="projects-list" aria-live="polite"></div>
+
+        <noscript>
+            <p class="page-intro">The project list needs JavaScript. You can also browse the code on <a href="https://github.com/jacoposimonini">GitHub</a>.</p>
+        </noscript>
+    </main>
+
+    <footer class="minimal-footer">
+        <p>© 2026 Jacopo Simonini. Designed &amp; built from scratch.</p>
+    </footer>
+
+    <script src="../content.js?v=16"></script>
+    <script src="../common.js?v=16"></script>
+    <script src="../projects.js?v=16"></script>
+</body>
+</html>

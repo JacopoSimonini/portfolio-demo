@@ -1,11 +1,14 @@
-// 3D style: a neon street corner (Three.js). Loaded on demand by script.js setView('neon').
-// Public API: enter(root), exit()
+// 3D neon street corner (Three.js), the page 3d-view/index.html.
+// Public API: enter(root, { doc, projects, phrases }), exit()
+//   doc       the home page (index.html), parsed: about, skills, education, contact and CV are read from it
+//   projects  content.js projects (the 3D street itself is left out of its vending machine)
+//   phrases   content.js typewriter lines (LED board)
 //
 // The model (neon/model/neon-corner.glb, built in Blender) carries its own lighting baked into
 // one texture, the cameras (cam_home, cam_<id>), the marker anchors (hotspot_<id>), the clickable
 // parts (meshes named <id>) and the movable items of the close-ups (bottles, letters, books, the
 // CV door and sheet) plus empties that mark where their animations go. The content comes from
-// the minimal view, like the terminal and retro styles, so nothing is written twice.
+// the home page and content.js, like the terminal and retro styles, so nothing is written twice.
 
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -40,7 +43,8 @@ const slot = (i) => String(i + 1).padStart(2, '0');
 
 let root = null;
 let ui = null;          // DOM references, built once
-let data = null;        // content read from the minimal view
+let data = null;        // content read from the home page and content.js
+let source = null;      // { doc, projects, phrases } given to enter()
 let renderer = null;
 let scene = null;
 let camera = null;
@@ -63,21 +67,28 @@ function firstSentences(text, count = 2) {
     return sentences.slice(0, count).join(' ').trim();
 }
 
+// Links in the home page are relative to the site root; this page is one folder down
+const ROOT = document.documentElement.dataset.root || '';
+const siteUrl = (path) => (!path || /^([a-z]+:|\/|#)/i.test(path) ? path : ROOT + path);
+
 function readData() {
-    const portfolio = window.Portfolio || {};
-    const about = document.getElementById('about-data');
-    const cvLink = document.getElementById('download-btn');
+    const doc = source.doc;
+    const about = doc.getElementById('about-data');
+    const cvLink = doc.getElementById('download-btn');
     return {
-        projects: (portfolio.projects || []).slice(0, BOTTLES),
-        education: Array.from(document.querySelectorAll('#education-data li')).map(li => ({
+        projects: (source.projects || [])
+            .filter(p => p.id !== '3d-view') // the street itself
+            .map(p => ({ ...p, link: siteUrl(p.link) }))
+            .slice(0, BOTTLES),
+        education: Array.from(doc.querySelectorAll('#education-data li')).map(li => ({
             title: clean(li.querySelector('.edu-title')),
             level: clean(li.querySelector('.edu-level')),
             school: clean(li.querySelector('.edu-school')),
             when: clean(li.querySelector('.edu-when')),
         })),
-        skills: Array.from(document.querySelectorAll('#skills-data .skill-tag1')).map(clean),
-        contacts: Array.from(document.querySelectorAll('#contact-data a')).map(a => {
-            const href = a.getAttribute('href');
+        skills: Array.from(doc.querySelectorAll('#skills-data .skill-tag1')).map(clean),
+        contacts: Array.from(doc.querySelectorAll('#contact-data a')).map(a => {
+            const href = siteUrl(a.getAttribute('href'));
             return {
                 label: a.dataset.label || clean(a),
                 href,
@@ -85,17 +96,17 @@ function readData() {
                 email: href.startsWith('mailto:'),
             };
         }),
-        role: clean(document.querySelector('.hero-role')),
-        name: clean(document.querySelector('#classic-view h1')) || 'Jacopo Simonini',
-        photo: document.querySelector('.profile-pic')?.getAttribute('src') || '',
+        role: clean(doc.querySelector('.hero-role')),
+        name: clean(doc.querySelector('#classic-view h1')) || 'Jacopo Simonini',
+        photo: siteUrl(doc.querySelector('.profile-pic')?.getAttribute('src') || ''),
         // the about text, minus the sentences about the style switch (not needed in here)
         aboutFull: (about ? about.textContent : '').split(/\n+/)
             .map(par => (par.replace(/\s+/g, ' ').trim().match(/[^.!?]+[.!?]+/g) || [])
                 .filter(sentence => !/switch|different view/i.test(sentence)).join(' ').trim())
             .filter(Boolean),
-        phrases: (portfolio.phrases || []).slice(),
+        phrases: (source.phrases || []).slice(),
         about: firstSentences(about ? about.textContent : ''),
-        cv: { href: cvLink.getAttribute('href'), file: cvLink.getAttribute('download') || 'cv.pdf' },
+        cv: { href: siteUrl(cvLink.getAttribute('href')), file: cvLink.getAttribute('download') || 'cv.pdf' },
     };
 }
 
@@ -268,8 +279,8 @@ function copyText(button) {
 // ---------------------------------------------------------------- DOM
 
 function buildDOM() {
-    // The name from the minimal view's heading, one word per line
-    const name = esc(clean(document.querySelector('#classic-view h1')) || 'Jacopo Simonini').split(' ').join('<br>');
+    // The name from the home page's heading, one word per line
+    const name = esc(data.name).split(' ').join('<br>');
     root.innerHTML = `
         <div class="nv-stage nv-pins-hidden">
             <div class="nv-canvas"></div>
@@ -1431,10 +1442,11 @@ function resetItems() {
 
 // ---------------------------------------------------------------- public API
 
-export function enter(container) {
+export function enter(container, content) {
     active = true;
     if (!root) {
         root = container;
+        source = content;
         data = readData();
         buildDOM();
         try {

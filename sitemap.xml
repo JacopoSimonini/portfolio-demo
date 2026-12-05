@@ -1,13 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  The portfolio is a single page: the minimal, terminal, retro and 3D styles
-  all live at the same address, so there is one URL.
-  Before publishing, replace https://example.com/ with the site's real address
-  (also in robots.txt), and update <lastmod> when the content changes.
+  The home page holds the home, terminal and retro styles at one address;
+  the projects and the 3D street have their own pages.
+  Update <lastmod> when the content changes.
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://jacoposimonini.com/</loc>
-    <lastmod>2026-10-20</lastmod>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://jacoposimonini.com/projects/</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://jacoposimonini.com/3d-view/</loc>
+    <lastmod>2026-12-05</lastmod>
   </url>
 </urlset>

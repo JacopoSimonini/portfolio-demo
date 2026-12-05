@@ -1,51 +1,9 @@
-// moon- solar (dark-light mode) logic
-// --- Theme Toggle Logic ---
-const themeToggleBtn = document.getElementById('theme-toggle-btn');
-const sunIcon = document.querySelector('.sun-icon');
-const moonIcon = document.querySelector('.moon-icon');
-
-// Apply a theme and keep the sun/moon icons in sync
-function applyTheme(isDark) {
-    document.body.classList.toggle('classic-dark', isDark);
-    // Dark mode shows the sun (to switch to light); light mode shows the moon
-    sunIcon.classList.toggle('hidden-icon', !isDark);
-    moonIcon.classList.toggle('hidden-icon', isDark);
-    themeToggleBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
-}
-
-// Restore the saved theme on load (defaults to dark, matching the markup)
-function readTheme() {
-    try { return localStorage.getItem('theme'); } catch { return null; }
-}
-
-const savedTheme = readTheme();
-applyTheme(savedTheme ? savedTheme === 'dark' : true);
-
-// Flip to the opposite of the current theme and remember it.
-// Used by the dock button and by the terminal's `theme` command.
-function toggleTheme() {
-    const isDark = !document.body.classList.contains('classic-dark');
-    // Pause the CSS fades for one frame so every colour changes at once (see style.css)
-    document.body.classList.add('theme-switching');
-    applyTheme(isDark);
-    requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.remove('theme-switching')));
-    try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch { /* storage blocked */ }
-    return isDark;
-}
-
-themeToggleBtn.addEventListener('click', () => toggleTheme());
-
+// Home page: typewriter, terminal view, retro bridge and style switching.
+// The theme toggle lives in common.js; projects and phrases in content.js.
 
 // --- Typewriter Effect Logic ---
 const typewriterText = document.getElementById('typewriter-text');
-const phrases = [
-    "Tech Enthusiast",
-    "Bachelor Graduate",
-    "Problem Solver",
-    "Linux Enthusiast",
-    "Continuous Learner",
-    "Building Digital Solutions" // You can add as many as you want here!
-];
+const phrases = window.SiteContent.phrases;
 
 let phraseIndex = 0;
 let charIndex = 0;
@@ -112,73 +70,18 @@ const styleButtons = document.querySelectorAll('.style-opt');
 const classicView = document.getElementById('classic-view');
 const terminalView = document.getElementById('terminal-view');
 
-// --- 1. Project Grid Interaction Logic ---
-// Grab the DOM elements
-const projectBtns = document.querySelectorAll('.project-btn');
-const infoBox = document.getElementById('project-info-box');
-const infoTitle = document.getElementById('info-title');
-const infoDesc = document.getElementById('info-desc');
-const infoLink = document.getElementById('info-link');
-
-// Add a click listener to every project button
-projectBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-        // 1. Check if the clicked button is ALREADY active
-        const isAlreadyActive = btn.classList.contains('active-project');
-
-        // 2. Clear all active highlights regardless of what happens next
-        projectBtns.forEach(b => {
-            b.classList.remove('active-project');
-            b.setAttribute('aria-expanded', 'false');
-        });
-
-        if (isAlreadyActive) {
-            // 3a. If it was already active, the user wants to close it. 
-            // Hide the box and do nothing else.
-            infoBox.classList.remove('visible');
-        } else {
-            // 3b. If it was NOT active, the user wants to open it.
-            // Add the highlight to the clicked button
-            btn.classList.add('active-project');
-            btn.setAttribute('aria-expanded', 'true');
-
-            // Extract data attributes and inject them into the rectangle
-            infoTitle.textContent = btn.getAttribute('data-title');
-            infoDesc.textContent = btn.getAttribute('data-desc');
-            infoLink.href = btn.getAttribute('data-link');
-
-            // Move the detail card directly below the clicked project
-            btn.insertAdjacentElement('afterend', infoBox);
-
-            // Make the rectangle visible
-            infoBox.classList.add('visible');
-        }
-    });
-});
-
-
-// "Read more" on the featured cards swaps the summary for the full description
-document.querySelectorAll('.project-card .read-more').forEach(btn => {
-    btn.addEventListener('click', () => {
-        const expanded = btn.closest('.project-card').classList.toggle('expanded');
-        btn.textContent = expanded ? 'Show less' : 'Read more';
-        btn.setAttribute('aria-expanded', String(expanded));
-    });
-});
-
-
 // --- 2. Updated Dynamic Data Linking for the Terminal ---
 
-// Every project, featured cards first, read the same way for the terminal and retro styles
-const projects = Array.from(document.querySelectorAll('#featured-projects .project-card, #projects-grid .project-btn'))
-    .map(el => ({
-        title: el.getAttribute('data-title'),
-        // Featured cards keep the long text in the page; the other rows keep it in data-desc
-        desc: el.getAttribute('data-desc') || el.querySelector('.project-full')?.textContent.trim() || '',
-        link: el.getAttribute('data-link'),
-        featured: el.hasAttribute('data-featured'),
-        tags: Array.from(el.querySelectorAll('.project-tags li')).map(li => li.textContent.trim())
-    }));
+const escapeHTML = (text) => String(text).replace(/[&<>"']/g, (c) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+}[c]));
+
+// Every project from content.js, featured first, for the terminal and retro styles.
+// Site links (e.g. '3d-view/') get the page's root prefix, like on the cards
+const projects = window.SiteContent.projects
+    .slice()
+    .sort((a, b) => Number(b.featured) - Number(a.featured))
+    .map(p => ({ ...p, link: window.ProjectCards.url(p.link) }));
 const featuredProjects = projects.filter(p => p.featured);
 const otherProjects = projects.filter(p => !p.featured);
 
@@ -201,8 +104,8 @@ const helpRows = [
     ['donut', 'Render a spinning 3D ASCII donut'],
     ['clear', 'Clear the terminal screen'],
     ['retro', 'Switch to the retro desktop style'],
-    ['3d', 'Explore the 3D neon street'],
-    ['exit', 'Return to the minimal view']
+    ['3d', 'Open the 3D neon street page'],
+    ['exit', 'Return to the home view']
 ];
 
 // Formatted Help Menu using CSS Grid for perfect mobile wrapping
@@ -250,13 +153,16 @@ const projectGroups = (format, separator) => [
     .map(([heading, list]) => `${heading}<br>${list.map(format).join(separator)}`)
     .join('<br><br>');
 
+// External links open in a new tab; the 3D view opens in this one
+const projectLink = (p) => `<a href="${escapeHTML(p.link)}"${/^[a-z]+:/i.test(p.link) ? ' target="_blank" rel="noopener noreferrer"' : ''}>[${escapeHTML(p.linkLabel)}]</a>`;
+
 const dynamicProjects = projectGroups(
-    p => `- <strong>${p.title}:</strong> <a href="${p.link}" target="_blank">[View on GitHub]</a>`,
+    p => `- <strong>${escapeHTML(p.title)}:</strong> ${projectLink(p)}`,
     '<br>'
 );
 
 const dynamicProjectsInfo = projectGroups(
-    p => `- <strong>${p.title}:</strong> ${p.desc} <a href="${p.link}" target="_blank">[View on GitHub]</a>`,
+    p => `- <strong>${escapeHTML(p.title)}:</strong> ${escapeHTML(p.desc)} ${projectLink(p)}`,
     '<br><br>'
 );
 
@@ -273,12 +179,12 @@ const commands = {
 };
 
 // --- Tab completion, like a real shell ---
-// Every command the terminals understand ('resume' is a hidden alias of 'cv', so it is left out)
-const commandNames = [...Object.keys(commands), 'cv', 'donut', 'clear', 'retro', '3d', 'exit'].sort();
+// Every command the terminals understand ('resume' and 'minimal' are hidden aliases, so they are left out)
+const commandNames = [...Object.keys(commands), 'cv', 'donut', 'clear', 'retro', '3d', 'home', 'exit'].sort();
 
 // One match: the full command. Several: their longest common prefix, plus the
 // list of matches so the caller can print them when Tab adds nothing new.
-// `extra` adds commands only one terminal has (e.g. 'minimal' in the retro Terminal.exe).
+// `extra` adds commands only one terminal has (e.g. 'theme' in this shell).
 function completeCommand(text, extra = []) {
     const typed = text.trim().toLowerCase();
     const matches = [...commandNames, ...extra].sort().filter(name => name.startsWith(typed));
@@ -298,10 +204,6 @@ function completeCommand(text, extra = []) {
 
 // Collapse the markup's whitespace so the terminal shows clean lines
 const cleanText = (node) => (node ? node.textContent.replace(/\s+/g, ' ').trim() : '');
-
-const escapeHTML = (text) => String(text).replace(/[&<>"']/g, (c) => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-}[c]));
 
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -341,11 +243,8 @@ const languageData = Array.from(languageNodes).map(li => ({
     name: cleanText(li.querySelector('.lang-name')).replace(/:$/, ''),
     level: cleanText(li.querySelector('.lang-level'))
 }));
-// One short line per project: the tagline (a featured card can set data-tagline),
-// or else the first sentence of a featured card's summary
-const projectLines = Array.from(document.querySelectorAll('#featured-projects .project-card, #projects-grid .project-btn'))
-    .map(el => cleanText(el.querySelector('.project-tagline')) || el.dataset.tagline || (cleanText(el.querySelector('.project-summary')).match(/^.*?[.!?](\s|$)/) || [''])[0].trim());
-const termProjects = projects.map((p, i) => ({ ...p, line: projectLines[i] || '' }));
+// One short line per project: its tagline from content.js
+const termProjects = projects.map(p => ({ ...p, line: p.tagline || '' }));
 
 const PROMPT_HTML = `<span class="t-grn">${firstName}@portfolio</span><span class="t-dim">:</span><span class="t-cyn">~</span><span class="t-dim">$</span>`;
 
@@ -368,7 +267,7 @@ function formatUptime(ms) {
 
 // One row of the ls -la listing: a real link, so it works with the keyboard
 const projectRow = (p) => `
-    <li><a class="t-proj" href="${escapeHTML(p.link)}" target="_blank" rel="noopener noreferrer" title="${escapeHTML(p.desc)}">
+    <li><a class="t-proj" href="${escapeHTML(p.link)}"${/^[a-z]+:/i.test(p.link) ? ' target="_blank" rel="noopener noreferrer"' : ''} title="${escapeHTML(p.desc)}">
         <span class="t-perm" aria-hidden="true">drwxr-xr-x</span>
         <span class="t-name">${escapeHTML(slug(p.title))}</span>
         <span class="t-desc">${escapeHTML(p.line)}<span class="t-repo">${escapeHTML(prettyUrl(p.link))} <span class="t-arr" aria-hidden="true">➜ open</span></span></span>
@@ -519,7 +418,7 @@ const shellCommands = {
     sudo: () => `<span class="t-red">${escapeHTML(firstName)} is not in the sudoers file. This incident will be reported.</span>`
 };
 shellCommands.resume = shellCommands.cv;
-const shellOnly = ['theme', 'history', 'minimal', 'whoami', 'pwd', 'date', 'echo', 'sudo'];
+const shellOnly = ['theme', 'history', 'whoami', 'pwd', 'date', 'echo', 'sudo'];
 
 function printToTerminal(htmlContent, className = 't-res') {
     const line = document.createElement('div');
@@ -565,7 +464,7 @@ function runCommand(raw) {
     if (name === 'clear') {
         stopMainDonut();
         terminalOutput.innerHTML = '';
-    } else if (name === 'exit' || name === 'minimal') {
+    } else if (name === 'exit' || name === 'home' || name === 'minimal') {
         setView('classic');
     } else if (name === 'retro') {
         setView('retro');
@@ -684,7 +583,8 @@ function stopTerminal() {
 }
 
 
-// --- 6. Style switching: minimal ('classic'), terminal, retro or 3D ('neon') ---
+// --- 6. Style switching: home ('classic'), terminal or retro.
+// The 3D street ('neon') is its own page now: asking for it opens 3d-view/
 
 // The green highlight slides to the chosen style: one thumb behind the buttons (see style.css)
 const styleSwitch = document.querySelector('.style-switch');
@@ -703,40 +603,13 @@ window.addEventListener('resize', moveSwitchThumb); // the buttons are smaller o
 
 let currentView = 'classic';
 
-// The 3D street (neon/neon.js) is a module with Three.js and a 0.5 MB model:
-// it is only downloaded the first time that style is opened
-const neonView = document.getElementById('neon-view');
-let neonModule = null;
-
-// Same number as the ?v= in index.html: a new number makes browsers fetch the new 3D code
-const NEON_VERSION = 14;
-const loadNeon = () => (neonModule = neonModule || import(`./neon/neon.js?v=${NEON_VERSION}`));
-
-// Start downloading as soon as the visitor points at (or tabs to) the 3D button
-const neonButton = document.querySelector('.style-opt[data-view="neon"]');
-['pointerenter', 'focus'].forEach(type => neonButton.addEventListener(type, () => loadNeon().catch(() => {}), { once: true }));
-
-// The green thumb's slide in the dock lasts 0.35s (style.css); the 3D setup is heavy
-// (WebGL, model, textures), so it starts right after, to keep the slide smooth
-const THUMB_SLIDE_MS = 380;
-
-function enterNeon() {
-    neonView.hidden = false;
-    const slideDone = new Promise(resolve => setTimeout(resolve, reduceMotion() ? 0 : THUMB_SLIDE_MS));
-    Promise.all([loadNeon(), slideDone])
-        .then(([m]) => { if (currentView === 'neon') m.enter(neonView); })
-        .catch(err => {
-            console.error(err);
-            neonView.innerHTML = '<p style="padding: 2rem; color: var(--text-color);">The 3D street could not be loaded. Choose another style below.</p>';
-        });
-}
-
-function exitNeon() {
-    neonView.hidden = true;
-    if (neonModule) neonModule.then(m => m.exit()).catch(() => {});
-}
+const NEON_PAGE = '3d-view/';
 
 function setView(view) {
+    if (view === 'neon') {
+        window.location.href = NEON_PAGE;
+        return;
+    }
     if (view === currentView) return;
     const previous = currentView;
     currentView = view;
@@ -744,20 +617,17 @@ function setView(view) {
     // Leaving the retro desktop closes its windows; leaving the terminal resets it
     if (previous === 'retro' && window.Retro) window.Retro.exit();
     if (previous === 'terminal') stopTerminal();
-    if (previous === 'neon') exitNeon();
 
     classicView.classList.toggle('active', view === 'classic');
     terminalView.classList.toggle('active', view === 'terminal');
     document.body.classList.toggle('terminal-active', view === 'terminal');
     document.body.classList.toggle('retro-active', view === 'retro');
-    document.body.classList.toggle('neon-active', view === 'neon');
     styleButtons.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.view === view)));
     moveSwitchThumb();
 
     if (view === 'retro' && window.Retro) window.Retro.enter();
     if (view === 'terminal') startTerminal();
-    if (view === 'neon') enterNeon();
-    if (view !== 'retro' && view !== 'neon') window.scrollTo(0, 0);
+    if (view !== 'retro') window.scrollTo(0, 0);
 }
 
 styleButtons.forEach(btn => {

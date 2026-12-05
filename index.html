@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-root="">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jacopo Simonini</title>
 
-    <meta name="description" content="Jacopo Simonini - Cybersecurity Master's student at the University of Padua. Technology enthusiast focused on security, with a minimal, a terminal, a retro desktop and a 3D neon street version of the portfolio.">
+    <meta name="description" content="Jacopo Simonini - Cybersecurity Master's student at the University of Padua. Technology enthusiast focused on security, with a home, a terminal and a retro desktop version of the portfolio, and a 3D neon street to explore.">
     <meta name="author" content="Jacopo Simonini">
 
     <!-- Open Graph / social sharing -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Jacopo Simonini">
-    <meta property="og:description" content="Cybersecurity Master's student at the University of Padua. Browse the minimal portfolio, or switch to the terminal, retro desktop or 3D neon street style.">
+    <meta property="og:description" content="Cybersecurity Master's student at the University of Padua. Browse the portfolio, switch to the terminal or retro desktop style, or explore the 3D neon street.">
     <meta property="og:image" content="user-icon.png?v=2">
 
     <link rel="icon" type="image/png" href="js.png">
@@ -21,20 +21,9 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 
     <!-- ?v= : bump it after changing these files, so browsers don't keep an old copy
-         (script.js also passes it to the 3D view, neon/neon.js) -->
-    <link rel="stylesheet" href="style.css?v=15">
-    <link rel="stylesheet" href="retro/retro.css?v=15">
-    <link rel="stylesheet" href="neon/neon.css?v=15">
-
-    <!-- Three.js for the 3D style; only downloaded the first time that style is opened -->
-    <script type="importmap">
-        {
-            "imports": {
-                "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
-            }
-        }
-    </script>
+         (also in projects/index.html and 3d-view/index.html) -->
+    <link rel="stylesheet" href="style.css?v=16">
+    <link rel="stylesheet" href="retro/retro.css?v=16">
 </head>
 <body class="classic-dark">
 
@@ -48,9 +37,8 @@
         </button>
 
         <div class="style-switch" role="group" aria-label="Choose the style">
-            <button type="button" class="style-opt" data-view="classic" aria-pressed="true">Minimal</button>
+            <button type="button" class="style-opt" data-view="classic" aria-pressed="true">Home</button>
             <button type="button" class="style-opt" data-view="terminal" aria-pressed="false" aria-label="Terminal">&gt;_</button>
-            <button type="button" class="style-opt" data-view="neon" aria-pressed="false" aria-label="3D neon street" title="3D street (街, machi)" lang="ja">街</button>
             <button type="button" class="style-opt" data-view="retro" aria-pressed="false">Retro</button>
         </div>
     </div>
@@ -88,7 +76,7 @@
                 About Me
             </h2>
             <p id="about-data">Hi, I'm Jacopo Simonini. I am a technology enthusiast with a dedicated focus on cybersecurity. In a world that runs on code, I believe security isn't just a feature, it's a foundation.
-My passion lies in understanding how systems work so I can protect them from how they break. Whether I'm analyzing network traffic, scripting automation tools, or solving complex security puzzles, I approach every challenge with curiosity and a defensive mindset. Want a different view? Use the switch at the bottom of the screen to open this portfolio as a terminal, a retro desktop or a 3D neon street.</p>
+My passion lies in understanding how systems work so I can protect them from how they break. Whether I'm analyzing network traffic, scripting automation tools, or solving complex security puzzles, I approach every challenge with curiosity and a defensive mindset. Want a different view? Use the switch at the bottom of the screen to open this portfolio as a terminal or a retro desktop, or explore it as a 3D neon street from the projects.</p>
         </section>
 
         <section class="content-section">
@@ -97,74 +85,16 @@ My passion lies in understanding how systems work so I can protect them from how
                 Projects
             </h2>
 
-            <!-- Featured projects: overview always visible. The terminal and retro styles list these first.
-                 data-tagline (optional) is the one-line description in the terminal's project list;
-                 without it, the terminal uses the first sentence of the summary -->
-            <div class="featured-grid" id="featured-projects">
-                <article class="project-card" data-featured data-title="Anomaly Detection" data-link="https://github.com/JacopoSimonini/Anomaly_Detection">
-                    <span class="project-eyebrow">Featured</span>
-                    <h3 class="project-card-title">Anomaly Detection</h3>
-                    <p class="project-summary">Finds faulty water pumps by their sound. A convolutional autoencoder learns what normal audio looks like as log-mel spectrograms, and classical detectors flag what doesn't fit.</p>
-                    <p class="project-full" id="anomaly-full">This project is a university study on detecting anomalies in water-pump audio recordings. Each recording is split into short windows and converted into log-mel spectrograms, and a convolutional autoencoder is trained on normal sounds only. The compressed representations it learns are then fed to classical detectors such as Isolation Forest, Local Outlier Factor and One-Class SVM, and compared with the autoencoder's own reconstruction error. The Python pipeline runs end to end in a Jupyter notebook and is covered by unit tests written with pytest.</p>
-                    <ul class="project-tags" aria-label="Technologies"><li>Python</li><li>Autoencoder</li><li>Jupyter</li><li>pytest</li></ul>
-                    <div class="project-card-foot">
-                        <button type="button" class="read-more" aria-expanded="false" aria-controls="anomaly-full">Read more</button>
-                        <a href="https://github.com/JacopoSimonini/Anomaly_Detection" class="github-link" target="_blank" rel="noopener noreferrer">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><polyline points="8 7 17 7 17 16"></polyline></svg></a>
-                    </div>
-                </article>
-
-                <article class="project-card" data-featured data-title="RIS-Drone Simulation" data-tagline="MATLAB drone simulation with RIS at 10.7 GHz" data-link="https://github.com/JacopoSimonini/simulate_drone">
-                    <span class="project-eyebrow">Featured</span>
-                    <h3 class="project-card-title">RIS-Drone Simulation</h3>
-                    <p class="project-summary">Simulates a drone talking to several transmitters through Reconfigurable Intelligent Surfaces at 10.7 GHz, and measures how flight pattern and speed change the signal.</p>
-                    <p class="project-full" id="ris-drone-full">This project provides a MATLAB-based simulation for modeling wireless communication between a drone and multiple transmitters enhanced by Reconfigurable Intelligent Surfaces (RIS). The simulation leverages the QuaDRiGa channel model to evaluate how different movement patterns, speeds, and transmitter configurations affect signal propagation in a high-frequency environment at 10.7 GHz. It is designed for research and experimentation in wireless communication systems, RIS-assisted propagation, and UAV (drone) mobility modeling.</p>
-                    <ul class="project-tags" aria-label="Technologies"><li>MATLAB</li><li>QuaDRiGa</li><li>Wireless</li></ul>
-                    <div class="project-card-foot">
-                        <button type="button" class="read-more" aria-expanded="false" aria-controls="ris-drone-full">Read more</button>
-                        <a href="https://github.com/JacopoSimonini/simulate_drone" class="github-link" target="_blank" rel="noopener noreferrer">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><polyline points="8 7 17 7 17 16"></polyline></svg></a>
-                    </div>
-                </article>
-            </div>
+            <!-- Featured projects: drawn by projects.js from content.js (featured: true).
+                 Every project, with the order options, is on projects/index.html -->
+            <div class="featured-grid" id="featured-projects"></div>
 
             <h3 class="projects-subhead">More projects</h3>
 
-            <div class="skills-grid" id="projects-grid">
-                <button type="button" class="skill-tag project-btn" aria-expanded="false" aria-controls="project-info-box"
-                    data-title="Mirrored Website"
-                    data-desc="This project is a university assignment focused on replicating the frontend design of the 'The Tennessean' website. The objective is to closely mirror its layout and user interface as it appeared in 2023, acknowledging that the website's current design may have since changed."
-                    data-link="https://github.com/JacopoSimonini/ppm-project">
-                    <span class="project-btn-text">
-                        <span class="project-title">Mirrored Website</span>
-                        <span class="project-tagline">Frontend clone of "The Tennessean" (2023)</span>
-                    </span>
-                </button>
-
-                <button type="button" class="skill-tag project-btn" aria-expanded="false" aria-controls="project-info-box"
-                    data-title="ToDo List Manager"
-                    data-desc="This project is a modular and extensible To-Do List Manager developed in C++. It enables users to create and manage multiple task lists efficiently. The application showcases a clean object-oriented design, incorporates file-based persistence for data storage, and includes comprehensive unit testing implemented with Google Test."
-                    data-link="https://github.com/JacopoSimonini/toDoList">
-                    <span class="project-btn-text">
-                        <span class="project-title">ToDo List Manager</span>
-                        <span class="project-tagline">C++ application, tested with Google Test</span>
-                    </span>
-                </button>
-
-                <button type="button" class="skill-tag project-btn" aria-expanded="false" aria-controls="project-info-box"
-                    data-title="Ecommerce"
-                    data-desc="This project is a full-stack e-commerce web application designed to deliver a seamless online shopping experience. It includes core functionalities such as product browsing, user authentication, shopping cart management, and order processing. The application is structured with a scalable and modular architecture, making it suitable for learning purposes, rapid prototyping, or further extension into a production-ready system."
-                    data-link="https://github.com/JacopoSimonini/ecommerce">
-                    <span class="project-btn-text">
-                        <span class="project-title">Ecommerce</span>
-                        <span class="project-tagline">Full-stack online shopping web app</span>
-                    </span>
-                </button>
-            </div>
-
-            <div id="project-info-box" class="info-box hidden">
-                <h3 id="info-title">Title Here</h3>
-                <p id="info-desc">Description goes here.</p>
-                <a id="info-link" href="#" class="github-link" target="_blank" rel="noopener noreferrer">View on GitHub</a>
-            </div>
+            <a href="projects/" class="btn btn-secondary all-projects-btn">
+                See all projects
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
         </section>
 
         <section class="content-section">
@@ -223,7 +153,7 @@ My passion lies in understanding how systems work so I can protect them from how
                 </li>
                 <li class="contact-row">
                     <span class="contact-label">LinkedIn</span>
-                    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="contact-link" data-label="LinkedIn">View LinkedIn profile <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><polyline points="8 7 17 7 17 16"></polyline></svg></a>
+                    <a href="https://www.linkedin.com/in/jacopo-simonini-008274433" target="_blank" rel="noopener noreferrer" class="contact-link" data-label="LinkedIn">View LinkedIn profile <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><polyline points="8 7 17 7 17 16"></polyline></svg></a>
                 </li>
                 <li class="contact-row">
                     <span class="contact-label">GitHub</span>
@@ -252,14 +182,14 @@ My passion lies in understanding how systems work so I can protect them from how
     <!-- Retro Desktop style (built on first use) -->
     <div id="retro-view" hidden></div>
 
-    <!-- 3D neon street style (neon/neon.js, loaded and built on first use) -->
-    <div id="neon-view" hidden></div>
-
-    <script src="script.js?v=15"></script>
-    <script src="retro/wm.js?v=15"></script>
-    <script src="retro/startmenu.js?v=15"></script>
-    <script src="retro/apps.js?v=15"></script>
-    <script src="retro/retro.js?v=15"></script>
+    <script src="content.js?v=16"></script>
+    <script src="common.js?v=16"></script>
+    <script src="projects.js?v=16"></script>
+    <script src="script.js?v=16"></script>
+    <script src="retro/wm.js?v=16"></script>
+    <script src="retro/startmenu.js?v=16"></script>
+    <script src="retro/apps.js?v=16"></script>
+    <script src="retro/retro.js?v=16"></script>
     <footer class="minimal-footer">
         <p>© 2026 Jacopo Simonini. Designed & built from scratch.</p>
     </footer>

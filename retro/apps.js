@@ -1,6 +1,6 @@
 // Retro Desktop: the portfolio "apps".
-// Every app reads its content from the minimal view's DOM (index.html stays the
-// single source of truth) and opens one window through the window manager.
+// Every app reads its content from the home view's DOM (index.html) and the
+// projects from content.js, and opens one window through the window manager.
 (function () {
   'use strict';
   const Retro = (window.Retro = window.Retro || {});
@@ -34,7 +34,7 @@
         return { title, level, school, when: rest.join(' - ') };
       }),
       skills: $$('#skills-data .skill-tag1').map((s) => s.textContent.trim()),
-      // Featured first, as script.js collects them: { title, desc, link, featured, tags }
+      // Featured first, as script.js collects them from content.js: { title, desc, link, linkLabel, featured, tags, ... }
       projects: window.Portfolio?.projects || [],
       contacts: $$('#contact-data a.contact-link').map((a) => ({ label: a.dataset.label || a.textContent.trim(), href: a.getAttribute('href') })),
       email: $('#email-text')?.textContent.trim() || '',
@@ -137,6 +137,9 @@
       project: (index, parentId) => {
         const p = data.projects[index];
         if (!p) return null;
+        // GitHub links open in a new tab; the 3D view is a page of this site
+        const external = /^[a-z]+:/i.test(p.link);
+        const onGitHub = /github\.com/i.test(p.link);
         return open(`project:${index}`, () => ({
           id: `project:${index}`,
           title: p.title,
@@ -145,14 +148,14 @@
           ...geo(detailRect),
           parentId,
           menu: true,
-          menuActions: [{ label: 'View on GitHub', onClick: () => window.open(p.link, '_blank', 'noopener') }],
+          menuActions: [{ label: p.linkLabel || 'Open', onClick: () => (external ? window.open(p.link, '_blank', 'noopener') : (window.location.href = p.link)) }],
           status: 'Projects',
           content: `<div class="bioview">
               <p class="bio-title">${esc(p.title)}</p>
-              <div class="bio-tags">${p.featured ? '<span class="bio-tag featured">Featured</span>' : ''}${p.tags.map((t) => `<span class="bio-tag">${esc(t)}</span>`).join('')}<span class="bio-tag">GitHub repository</span></div>
+              <div class="bio-tags">${p.featured ? '<span class="bio-tag featured">Featured</span>' : ''}${p.tags.map((t) => `<span class="bio-tag">${esc(t)}</span>`).join('')}${onGitHub ? '<span class="bio-tag">GitHub repository</span>' : ''}</div>
               <div class="bio-body"><p>${esc(p.desc)}</p></div>
               <div class="bio-divider"></div>
-              <p><a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.link.replace(/^https?:\/\//, ''))}</a></p>
+              <p><a href="${esc(p.link)}"${external ? ' target="_blank" rel="noopener"' : ''}>${esc(external ? p.link.replace(/^https?:\/\//, '') : p.linkLabel)}</a></p>
             </div>`,
         }));
       },
@@ -325,12 +328,12 @@
           return p;
         };
         const commands = { ...(window.Portfolio?.commands || {}) };
-        // Here 'exit' only closes this window, and 'minimal' leaves the retro desktop
+        // Here 'exit' only closes this window, and 'home' leaves the retro desktop ('minimal' still works)
         if (window.Portfolio?.buildHelp) {
           commands.help = window.Portfolio.buildHelp(
             window.Portfolio.helpRows.flatMap(([name, desc]) =>
               name === 'exit'
-                ? [['minimal', 'Switch to the minimal style'], ['exit', 'Close this terminal window']]
+                ? [['home', 'Switch to the home view'], ['exit', 'Close this terminal window']]
                 : [[name, desc]],
             ),
           );
@@ -340,7 +343,7 @@
           if (e.key === 'Tab') {
             // Autocomplete like the main terminal; list the options when Tab adds nothing new
             e.preventDefault();
-            const done = window.Portfolio?.completeCommand?.(input.value, ['minimal']);
+            const done = window.Portfolio?.completeCommand?.(input.value);
             if (!done) return;
             if (done.value !== input.value) input.value = done.value;
             else if (done.matches.length > 1) {
@@ -373,7 +376,7 @@
           } else if (cmd === 'exit') {
             wm.close(win);
             return;
-          } else if (cmd === 'minimal') {
+          } else if (cmd === 'home' || cmd === 'minimal') {
             window.Portfolio?.setView('classic');
             return;
           } else if (cmd === 'retro') {

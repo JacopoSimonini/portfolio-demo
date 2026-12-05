@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-label="Image coming soon">
+  <!-- Placeholder for a project image: transparent, so the card's background shows through in light and dark mode -->
+  <g fill="none" stroke="#8a9199" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.8">
+    <rect x="262" y="118" width="116" height="88" rx="10"/>
+    <circle cx="292" cy="146" r="10"/>
+    <path d="M270 196 l34 -32 24 22 16 -14 26 24"/>
+  </g>
+  <text x="320" y="250" text-anchor="middle" fill="#8a9199" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="18" letter-spacing="2">IMAGE COMING SOON</text>
+</svg>

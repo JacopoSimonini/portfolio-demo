@@ -134,13 +134,13 @@
         icon: ICON('sm-settings'),
         html: 'St<u>y</u>le',
         children: [
-          { key: 'style-minimal', icon: ICON('sm-folder'), html: 'Minimal', action: () => window.Portfolio.setView('classic') },
+          { key: 'style-home', icon: ICON('sm-folder'), html: 'Home', action: () => window.Portfolio.setView('classic') },
           { key: 'style-terminal', icon: ICON('terminal'), html: 'Terminal', action: () => window.Portfolio.setView('terminal') },
           { key: 'style-neon', icon: ICON('folder-star'), html: '3D street', action: () => window.Portfolio.setView('neon') },
         ],
       },
       { key: 'sleep', icon: ICON('sm-moon'), html: 'Slee<u>p</u>', action: startScreensaver },
-      { key: 'exit', icon: ICON('sm-door'), html: 'E<u>x</u>it to minimal...', action: () => window.Portfolio.setView('classic') },
+      { key: 'exit', icon: ICON('sm-door'), html: 'E<u>x</u>it to home...', action: () => window.Portfolio.setView('classic') },
     ];
   }
 

@@ -116,7 +116,7 @@ body {
     border: 1px solid rgba(255, 255, 255, 0.2); /* Subtle highlight border */
 }
 
-/* --- Style Switch: [ Minimal | >_ | Retro | 3D ] --- */
+/* --- Style Switch: [ Home | >_ | Retro ] (sub-pages use .nav-pill links instead) --- */
 .style-switch {
     display: flex;
     align-items: center;
@@ -148,10 +148,9 @@ body {
     transition: background-color 0.3s, color 0.3s;
 }
 
-.style-opt[data-view="classic"] { --opt-chars: 7; }   /* Minimal */
+.style-opt[data-view="classic"] { --opt-chars: 4; }   /* Home */
 .style-opt[data-view="terminal"] { --opt-chars: 2; }  /* >_ */
 .style-opt[data-view="retro"] { --opt-chars: 5; }     /* Retro */
-.style-opt[data-view="neon"] { --opt-chars: 2; }      /* 街 (machi, "street"): one ~1em wide character; 3D view in neon/neon.css */
 
 .style-opt:hover {
     background-color: rgba(0, 0, 0, 0.08);
@@ -163,7 +162,42 @@ body {
     color: #fff;
 }
 
+/* Sub-pages (projects/, 3d-view/): the same pill, with links back to the other pages */
+.nav-pill {
+    padding: 9px 14px;
+    border-radius: 50px;
+    color: #333;
+    font-size: 0.95rem;
+    font-weight: bold;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.nav-pill:hover {
+    background-color: rgba(0, 0, 0, 0.08);
+}
+
+.nav-pill[aria-current="page"] {
+    background-color: var(--accent-color);
+    color: #fff;
+}
+
+body.classic-dark .nav-pill {
+    color: #fff;
+}
+
+body.classic-dark .nav-pill:hover {
+    background-color: rgba(255, 255, 255, 0.18);
+}
+
+body.classic-dark .nav-pill[aria-current="page"] {
+    background-color: greenyellow;
+    color: #000;
+}
+
 .style-opt:focus-visible,
+.nav-pill:focus-visible,
 .theme-btn:focus-visible {
     outline: 2px solid var(--accent-color);
     outline-offset: 2px;
@@ -254,8 +288,7 @@ body.classic-dark {
 /* Lighten the text for headings and bold words */
 body.classic-dark #classic-view h1,
 body.classic-dark .content-section h2,
-body.classic-dark .clean-list li strong,
-body.classic-dark .info-box h3 {
+body.classic-dark .clean-list li strong {
     color: #ffffff;
 }
 
@@ -297,12 +330,6 @@ body.classic-dark .nav-container {
     border-color: var(--accent-color);
     color: var(--accent-color);
     transform: translateY(-2px);
-}
-
-/* Info Box */
-body.classic-dark .info-box {
-    background-color: #1e1e1e;
-    border-left: 4px solid #555;
 }
 
 /* Classic view links */
@@ -616,113 +643,52 @@ body.classic-dark .clean-list li::before {
     color: #111;
 }
 
-/* Stack projects as full-width clickable rows */
-#projects-grid {
-    flex-direction: column;
-}
-
-/* The open project and its details panel read as one unit */
-#project-info-box {
-    margin-top: -12px; /* cancels the list gap so the panel joins its row */
-    border: 1px solid var(--accent-color);
-    border-left: 3px solid var(--accent-color) !important;
-    border-top: none;
-    border-radius: 0 0 10px 10px;
-}
-
-/* --- Projects Grid Interactive Styling (MODIFIED) --- */
-.project-btn {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    border: 1px solid var(--border-color);
-    border-left: 3px solid var(--accent-color);
-    padding: 14px 20px;
-    border-radius: 10px;
-    font-family: inherit;
-    font-size: 1rem;
-    font-weight: 600;
-    cursor: pointer;
-    box-shadow: var(--shadow);
-    transition: var(--transition);
-}
-
-/* Title + tagline stacked inside each project row */
-.project-btn-text {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    text-align: left;
-}
-
-.project-title {
-    font-weight: 600;
-}
-
-.project-tagline {
-    font-size: 0.875rem;
-    font-weight: 400;
-    color: var(--secondary-text);
-}
-
-/* Explicit "Details" cue that signals the tag is clickable */
-.project-btn::after {
-    content: "Details →";
-    margin-left: auto;
-    padding-left: 12px;
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: var(--accent-color);
-    opacity: 0.85;
-    transition: transform 0.2s, opacity 0.2s;
-}
-
-.project-btn:hover {
-    border-color: var(--accent-color);
-    color: var(--accent-color);
-    transform: translateY(-3px);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
-}
-
-.project-btn:hover::after {
-    transform: translateX(4px);
-    opacity: 1;
-}
-
-/* Flip the cue while a project is open */
-.project-btn.active-project::after {
-    content: "Close ⌄";
-    opacity: 1;
-    transform: none; /* the cue stays put on hover while open */
-}
-
-/* Selected project: subtle tint + accent border instead of a solid fill */
-.project-btn.active-project {
-    background-color: color-mix(in srgb, var(--accent-color) 12%, var(--card-bg));
-    color: var(--accent-color);
-    border-color: var(--accent-color);
-    border-bottom: 1px solid var(--border-color); /* thin divider above the details panel */
-    border-radius: 10px 10px 0 0;
-    transform: none; /* an open project stays attached to its details: no hover lift */
-}
-
-/* --- Featured projects: two cards with the overview always visible --- */
-.featured-grid {
+/* --- Project cards (projects.js): a picture on top, joined to the card below it ---
+   Home shows the featured ones (the first one wide), projects/ shows them all */
+.featured-grid,
+.projects-list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
 }
 
+#featured-projects > .project:first-child {
+    grid-column: 1 / -1;
+}
+
+.project {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+.project-media {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background-color: var(--fill);
+    border: 1px solid var(--border-color);
+    border-bottom: none;
+    border-radius: 12px 12px 0 0;
+}
+
+#featured-projects > .project:first-child .project-media {
+    aspect-ratio: 21 / 9; /* the wide card keeps a lower picture */
+}
+
 .project-card {
+    flex: 1;
     display: flex;
     flex-direction: column;
     gap: 10px;
     padding: 18px 18px 16px;
     background-color: var(--card-bg);
     border: 1px solid var(--border-color);
-    border-radius: 12px;
-    box-shadow: var(--shadow);
+    border-radius: 0 0 12px 12px;
 }
 
 .project-eyebrow {
@@ -741,7 +707,7 @@ body.classic-dark .clean-list li::before {
     color: var(--text-color);
 }
 
-#classic-view .project-card p {
+.project-card p {
     font-size: 0.9rem;
     line-height: 1.6;
     color: var(--secondary-text);
@@ -749,15 +715,16 @@ body.classic-dark .clean-list li::before {
 
 /* "Read more" swaps the short summary for the full description */
 .project-full,
-.project-card.expanded .project-summary {
+.project.expanded .project-summary {
     display: none;
 }
 
-.project-card.expanded .project-full {
+.project.expanded .project-full {
     display: block;
 }
 
-#classic-view .project-tags {
+.project-tags,
+#classic-view .project-tags { /* beats the #classic-view ul indent */
     list-style: none;
     margin: 0;
     padding: 0;
@@ -805,6 +772,10 @@ body.classic-dark .clean-list li::before {
 }
 
 .project-card .github-link {
+    color: var(--text-color);
+    font-weight: bold;
+    text-decoration: underline;
+    text-underline-offset: 3px;
     display: inline-flex;
     align-items: center;
     gap: 4px;
@@ -837,41 +808,150 @@ body.classic-dark .clean-list li::before {
     background-color: var(--border-color);
 }
 
+/* "See all projects" under the "More projects" label */
+.all-projects-btn {
+    margin-top: 0.25rem;
+}
+
+.all-projects-btn .btn-icon {
+    transition: transform 0.2s;
+}
+
+.all-projects-btn:hover .btn-icon {
+    transform: translateX(3px);
+}
+
 @media (max-width: 640px) {
-    .featured-grid {
+    .featured-grid,
+    .projects-list {
         grid-template-columns: minmax(0, 1fr);
+    }
+
+    #featured-projects > .project:first-child .project-media {
+        aspect-ratio: 16 / 9;
     }
 }
 
-/* The Details Rectangle */
-.info-box {
-    margin-top: 1.5rem;
-    padding: 1.5rem;
-    background-color: #f1f1f1;
-    border-radius: 8px;
-    border-left: 3px solid var(--accent-color) !important; /* A nice accent line */
-    display: none; /* Keeps it entirely out of the layout flow until clicked */
-    animation: fadeIn 0.3s ease-out;
+/* --- Projects page (projects/index.html) --- */
+.page {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 2rem 0;
 }
 
-/* Toggling this class forces the layout to push down */
-.info-box.visible {
-    display: block; 
+.page-head {
+    margin-bottom: 2rem;
 }
 
-.info-box h3 {
-    margin-bottom: 0.5rem;
-    color: #111;
-    font-size: 1.125rem;
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--secondary-text);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.back-link svg {
+    width: 16px;
+    height: 16px;
+}
+
+.back-link:hover {
+    color: var(--accent-color);
+}
+
+.page-head h1 {
+    margin-top: 0.75rem;
+    font-size: clamp(2.25rem, 5.5vw, 3.25rem);
     font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    color: var(--text-color);
 }
 
-.info-box p {
-    margin-bottom: 1rem;
-    color: #444;
-    font-size: 0.9375rem;
-    line-height: 1.7;
+.page-intro {
+    margin-top: 0.625rem;
+    max-width: 60ch;
+    font-size: 1.0625rem;
+    color: var(--secondary-text);
 }
+
+.page-intro a {
+    color: var(--text-color);
+}
+
+/* "Order by" pill with the native select (keyboard and screen readers for free) */
+.sort-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+.sort-label {
+    font-family: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--secondary-text);
+}
+
+.sort-select {
+    position: relative;
+    display: inline-flex;
+}
+
+.sort-select::after {
+    content: '';
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    margin-top: -6px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+    color: var(--text-color);
+    pointer-events: none;
+}
+
+.sort-select select {
+    appearance: none;
+    -webkit-appearance: none;
+    height: 2.5rem;
+    padding: 0 2.6rem 0 1.1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    font-family: inherit;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.sort-select select:hover {
+    border-color: var(--accent-color);
+}
+
+.sort-select select:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+}
+
+#projects-page > .page-head,
+#projects-page > .projects-list {
+    animation: reveal 0.5s backwards;
+}
+
+#projects-page > .page-head { animation-delay: 80ms; }
+#projects-page > .projects-list { animation-delay: 220ms; }
 
 /* Optional: Style the links in the classic view so they look clean too */
 #classic-view a:not(.btn):not(.contact-link) {
@@ -1950,8 +2030,7 @@ body.retro-active *::-webkit-scrollbar,
 }
 
 /* Comfortable reading width for longer paragraphs */
-#about-data,
-#info-desc {
+#about-data {
     max-width: 68ch;
 }
 
@@ -1966,14 +2045,11 @@ body.retro-active *::-webkit-scrollbar,
     font-weight: 500;
 }
 
-/* Keep the "Details →" cue on one line on narrow screens */
-.project-btn::after {
-    white-space: nowrap;
-}
-
-/* Visible keyboard focus on everything clickable in the minimal view */
+/* Visible keyboard focus on everything clickable in the home view and the projects page */
 #classic-view a:focus-visible,
-#classic-view button:focus-visible {
+#classic-view button:focus-visible,
+.page a:focus-visible,
+.page button:focus-visible {
     outline: 2px solid var(--accent-color);
     outline-offset: 3px;
 }

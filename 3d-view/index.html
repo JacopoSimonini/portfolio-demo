@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Neon Street - Jacopo Simonini</title>
+
+    <meta name="description" content="Jacopo Simonini's portfolio as a 3D neon street corner: click the vending machine, the books, the chalkboard, the post box and the lit window to explore projects, education, skills and contacts.">
+    <meta name="author" content="Jacopo Simonini">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="3D Neon Street - Jacopo Simonini">
+    <meta property="og:description" content="The portfolio of Jacopo Simonini as an interactive 3D neon street, built with Blender and Three.js.">
+    <meta property="og:image" content="../user-icon.png?v=2">
+
+    <link rel="icon" type="image/png" href="../js.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+
+    <!-- ?v= : bump it after changing these files (same number as index.html) -->
+    <link rel="stylesheet" href="../style.css?v=16">
+    <link rel="stylesheet" href="../neon/neon.css?v=16">
+
+    <!-- Three.js for the 3D street -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+<body class="classic-dark neon-active">
+
+    <nav class="nav-container" aria-label="Site">
+        <button id="theme-toggle-btn" class="theme-btn" aria-label="Switch to light mode">
+            <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            <svg class="moon-icon hidden-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+
+        <div class="style-switch nav-links">
+            <a class="nav-pill" href="../">Home</a>
+            <a class="nav-pill" href="../projects/">Projects</a>
+        </div>
+    </nav>
+
+    <main id="neon-view" aria-label="3D neon street"></main>
+
+    <script src="../content.js?v=16"></script>
+    <script src="../common.js?v=16"></script>
+    <script type="module">
+        import { enter } from '../neon/neon.js?v=16';
+
+        const root = document.getElementById('neon-view');
+
+        // About, skills, education, contact and CV live in the home page: read them from there
+        fetch('../index.html')
+            .then(response => {
+                if (!response.ok) throw new Error(`index.html: ${response.status}`);
+                return response.text();
+            })
+            .then(html => {
+                const doc = new DOMParser().parseFromString(html, 'text/html');
+                const { projects, phrases } = window.SiteContent;
+                enter(root, { doc, projects, phrases });
+            })
+            .catch(err => {
+                console.error(err);
+                root.innerHTML = '<p style="padding: 2rem;">The 3D street could not be loaded. <a href="../">Back to the home page</a>.</p>';
+            });
+    </script>
+</body>
+</html>
