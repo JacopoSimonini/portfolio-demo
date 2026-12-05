@@ -8,12 +8,12 @@
 }
 
 :root {
-    /* Light mode: warm paper greys, ink text and one deep teal accent */
+    /* Light mode: warm paper greys, ink text and one deep crimson accent */
     --bg-color: #f7f7f5;
     --text-color: #1c1f23;
     --heading-color: #111315;
     --body-text: #3c4148;      /* paragraphs */
-    --accent-color: #0f6b63;
+    --accent-color: #b42318;
     --secondary-text: #5b6168;
     --card-bg: #ffffff;
     --border-color: #e3e4e1;
@@ -27,19 +27,19 @@
 }
 
 body.classic-dark {
-    /* Dark mode: charcoal surfaces, soft off-white text, a muted teal accent.
+    /* Dark mode: charcoal surfaces, soft off-white text, a soft muted red accent.
        Every text colour passes WCAG AA on the background and the cards. */
     --bg-color: #111316;
     --text-color: #e6e7e9;
     --heading-color: #f4f5f6;
     --body-text: #b9bec4;
-    --accent-color: #5fb3a8;
+    --accent-color: #e5776d;
     --secondary-text: #9ba1a8;
     --card-bg: #181b1f;
     --border-color: #2a2e34;
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
     --fill: #22262b;
-    --accent-ink: #0b1413;
+    --accent-ink: #1a0b0a;
     --dock-bg: rgba(17, 19, 22, 0.72);
     --dock-line: rgba(255, 255, 255, 0.1);
     --hover-wash: rgba(255, 255, 255, 0.07);

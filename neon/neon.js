@@ -1220,7 +1220,7 @@ function goHome() {
 const raycaster = new THREE.Raycaster();
 const pointer = new THREE.Vector2();
 const WHITE = new THREE.Color(1, 1, 1);
-const HIGHLIGHT = new THREE.Color(0.85, 1.3, 1.25); // site-teal tint multiplied over the texture
+const HIGHLIGHT = new THREE.Color(1.45, 0.95, 0.9); // site-red tint multiplied over the texture
 
 /** Visible, and so are all its parents (the ray-picking does not check this itself). */
 function isShown(object) {
