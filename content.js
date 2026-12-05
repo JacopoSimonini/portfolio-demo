@@ -66,7 +66,7 @@ window.SiteContent = {
             image: 'assets/projects/ris-drone.webp',
             date: '2025-03-28',
             cool: 4,
-            featured: true
+            featured: false
         },
         {
             id: 'dschat',
@@ -80,7 +80,7 @@ window.SiteContent = {
             image: 'assets/projects/dschat.webp',
             date: '2026-11-15',
             cool: 2,
-            featured: false
+            featured: true
         },
         {
             id: 'ecommerce',
