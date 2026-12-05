@@ -51,7 +51,7 @@ window.SiteContent = {
             linkLabel: 'View on GitHub',
             image: 'assets/projects/placeholder.svg',
             date: '2026-10-08',
-            cool: 2,
+            cool: 3,
             featured: true
         },
         {
@@ -65,8 +65,22 @@ window.SiteContent = {
             linkLabel: 'View on GitHub',
             image: 'assets/projects/placeholder.svg',
             date: '2025-03-28',
-            cool: 3,
+            cool: 4,
             featured: true
+        },
+        {
+            id: 'dschat',
+            title: 'DSChat',
+            tagline: 'Chat with AI models from a Nintendo DS Lite',
+            summary: 'Chat with Claude, Gemini, Qwen, OpenAI or a local model from a Nintendo DS Lite: type on the touch keyboard or hold Y to speak, and the answer streams onto the top screen.',
+            desc: "DSChat turns a Nintendo DS Lite into an AI chat terminal. The DS app, written in C with the BlocksDS toolchain, shows the conversation on the top screen and a touch keyboard on the bottom one, and its microphone can be used for voice input. Since the DS Lite's 2004 Wi-Fi only knows open or WEP networks and no modern TLS, a Linux laptop creates a small access point just for the DS and runs a Python relay: it keeps the API keys, talks to the AI providers (Claude, Gemini, Qwen, OpenAI, or a local Ollama model) and turns speech into text locally with Whisper. The DS speaks a tiny plain-TCP protocol to the relay and never gets internet access itself.",
+            tags: ['C', 'Python', 'BlocksDS', 'Whisper', 'LLM APIs'],
+            link: 'https://github.com/JacopoSimonini/DSChat',
+            linkLabel: 'View on GitHub',
+            image: 'assets/projects/placeholder.svg',
+            date: '2026-11-15',
+            cool: 2,
+            featured: false
         },
         {
             id: 'ecommerce',
@@ -79,7 +93,7 @@ window.SiteContent = {
             linkLabel: 'View on GitHub',
             image: 'assets/projects/placeholder.svg',
             date: '2023-06-09',
-            cool: 4,
+            cool: 5,
             featured: false
         },
         {
@@ -93,7 +107,7 @@ window.SiteContent = {
             linkLabel: 'View on GitHub',
             image: 'assets/projects/placeholder.svg',
             date: '2024-10-10',
-            cool: 5,
+            cool: 6,
             featured: false
         },
         {
@@ -107,7 +121,7 @@ window.SiteContent = {
             linkLabel: 'View on GitHub',
             image: 'assets/projects/placeholder.svg',
             date: '2023-04-21',
-            cool: 6,
+            cool: 7,
             featured: false
         }
     ]
