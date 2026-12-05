@@ -25,7 +25,7 @@ body.classic-dark {
     /* Dark Mode Variables */
     --bg-color: #0f1113;
     --text-color: #e9ecef;
-    --accent-color: #c2ea86; /* pastel yellow-green (was #adff2f) */
+    --accent-color: #adff2f;
     --secondary-text: #adb5bd;
     --card-bg: #1a1d20;
     --border-color: #2c3036;
@@ -129,13 +129,16 @@ body {
 
 .style-opt {
     border: none;
-    /* Fixed width: the label's length in characters x 0.6em (every
-       JetBrains Mono character is 0.6em wide, wider than the sans fonts)
-       plus the side padding. The dock keeps one size in every style,
-       even though the terminal shows it in the monospace font. */
+    /* Fixed width: room for --opt-chars characters of 0.6em each, plus the
+       side padding, so the dock keeps one size in every style. Bold sans
+       letters can be wider than 0.6em (e.g. the "m" of Home), so give each
+       label room to spare; flex centring keeps it centred regardless. */
     --opt-pad: 14px;
     width: calc(var(--opt-chars) * 0.6em + 2 * var(--opt-pad));
     padding: 9px var(--opt-pad);
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
     text-align: center;
     border-radius: 50px;
     background-color: transparent;
@@ -148,7 +151,7 @@ body {
     transition: background-color 0.3s, color 0.3s;
 }
 
-.style-opt[data-view="classic"] { --opt-chars: 4; }   /* Home */
+.style-opt[data-view="classic"] { --opt-chars: 5; }   /* Home: 4 letters, but wide ones */
 .style-opt[data-view="terminal"] { --opt-chars: 2; }  /* >_ */
 .style-opt[data-view="retro"] { --opt-chars: 5; }     /* Retro */
 

@@ -200,7 +200,7 @@ function completeCommand(text, extra = []) {
 
 
 // --- 3. Terminal view: a shell session, one command per section ---
-// Built from the minimal view above, so the content lives in one place.
+// Built from the home view above, so the content lives in one place.
 
 // Collapse the markup's whitespace so the terminal shows clean lines
 const cleanText = (node) => (node ? node.textContent.replace(/\s+/g, ' ').trim() : '');
