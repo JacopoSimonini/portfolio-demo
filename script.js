@@ -120,14 +120,15 @@ ${rows.map(([name, desc]) => `    <span>${name}</span><span>- ${desc}</span>`).j
 
 const dynamicHelp = buildHelp(helpRows);
 
-const dynamicAbout = aboutDataElement.innerText;
+// The terminals print these with innerHTML, so plain text is escaped first
+const dynamicAbout = escapeHTML(aboutDataElement.innerText);
 
 const dynamicSkills = Array.from(skillNodes)
-    .map(skill => `- ${skill.innerText}`)
+    .map(skill => `- ${escapeHTML(skill.innerText)}`)
     .join('<br>');
 
 const dynamicEducation = Array.from(educationNodes)
-    .map(edu => `- ${edu.innerText}`)
+    .map(edu => `- ${escapeHTML(edu.innerText)}`)
     .join('<br>');
 
 const dynamicLanguages = Array.from(languageNodes)
@@ -140,7 +141,8 @@ const dynamicContact = Array.from(contactNodes)
         const text = link.dataset.label || link.innerText.trim(); // .innerText ignores the SVG!
         
         // Assembles a clean string specifically for the terminal
-        return `- <strong>${text}:</strong> <a href="${url}" target="_blank">[Open Link]</a>`;
+        const newTab = url.startsWith('mailto:') ? '' : ' target="_blank" rel="noopener noreferrer"';
+        return `- <strong>${escapeHTML(text)}:</strong> <a href="${escapeHTML(url)}"${newTab}>[Open Link]</a>`;
     })
     .join('<br>');
 
@@ -476,9 +478,10 @@ function runCommand(raw) {
         frame.setAttribute('aria-hidden', 'true');
         stopDonutFn = renderDonut(frame);
         printToTerminal(`<span class="t-dim">type clear to stop.</span>`);
-    } else if (shellCommands[name]) {
+    } else if (Object.hasOwn(shellCommands, name)) {
+        // hasOwn: "constructor", "__proto__"... are object properties, not commands
         printToTerminal(shellCommands[name](args));
-    } else if (commands[name]) {
+    } else if (Object.hasOwn(commands, name)) {
         printToTerminal(commands[name]);
     } else {
         printTextToTerminal(`command not found: ${first}. Type help for the list of commands.`, 't-res t-red');

@@ -393,7 +393,7 @@
             out.appendChild(frame);
             stopDonut = window.Portfolio.renderDonut(frame);
             text("Type 'clear' to stop.");
-          } else if (commands[cmd]) {
+          } else if (Object.hasOwn(commands, cmd)) { // not inherited properties such as "constructor"
             html(commands[cmd]);
           } else if (cmd) {
             text(`${cmd}: command not found. Type 'help' for a list of commands.`);
