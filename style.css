@@ -11,7 +11,7 @@
     /* Light Mode Variables */
     --bg-color: #f8f9fa;
     --text-color: #212529;
-    --accent-color: #228b22;
+    --accent-color: #128500;   /* the darker version of the dark-theme green, readable on white */
     --secondary-text: #6c757d;
     --card-bg: #ffffff;
     --border-color: #dee2e6;
@@ -25,7 +25,7 @@ body.classic-dark {
     /* Dark Mode Variables */
     --bg-color: #0f1113;
     --text-color: #e9ecef;
-    --accent-color: #adff2f;
+    --accent-color: #19b800;
     --secondary-text: #adb5bd;
     --card-bg: #1a1d20;
     --border-color: #2c3036;
@@ -600,7 +600,7 @@ body.classic-dark .style-opt[aria-pressed="true"] {
 .section-icon {
     width: 24px;
     height: 24px;
-    color: green;
+    color: var(--accent-color);
 }
 
 /* --- Project cards (projects.js): a picture on top, joined to the card below it ---
@@ -947,11 +947,11 @@ body.classic-dark .style-opt[aria-pressed="true"] {
 }
 
 #classic-view a:not(.btn):not(.contact-link):hover {
-    color: green;
+    color: var(--accent-color);
 }
 
 .github-link:hover {
-    color: green !important;
+    color: var(--accent-color) !important;
 }
 
 
