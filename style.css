@@ -290,14 +290,12 @@ body.classic-dark {
 
 /* Lighten the text for headings and bold words */
 body.classic-dark #classic-view h1,
-body.classic-dark .content-section h2,
-body.classic-dark .clean-list li strong {
+body.classic-dark .content-section h2 {
     color: #ffffff;
 }
 
 /* Subtitles and paragraph text */
-body.classic-dark .content-section p,
-body.classic-dark .clean-list li {
+body.classic-dark .content-section p {
     color: #b0b0b0;
 }
 
@@ -316,8 +314,8 @@ body.classic-dark .nav-container {
     border: 1px solid rgba(255, 255, 255, 0.1); /* Faint white border for contrast */
 }
 
-/* Skills and Project tags (MODIFIED) */
-.skill-tag, .skill-tag1 {
+/* Skill tags */
+.skill-tag1 {
     background-color: var(--card-bg);
     color: var(--text-color);
     border: 1px solid var(--border-color);
@@ -327,12 +325,6 @@ body.classic-dark .nav-container {
     font-weight: 600;
     transition: var(--transition);
     box-shadow: var(--shadow);
-}
-
-.skill-tag:hover {
-    border-color: var(--accent-color);
-    color: var(--accent-color);
-    transform: translateY(-2px);
 }
 
 /* Classic view links */
@@ -609,41 +601,6 @@ body.classic-dark .style-opt[aria-pressed="true"] {
     width: 24px;
     height: 24px;
     color: green;
-}
-
-/* --- Clean Lists for Education & Projects --- */
-.clean-list {
-    list-style-type: none; /* Removes default bullets */
-    padding: 0;
-}
-
-.clean-list li {
-    position: relative; /* NEW: Allows us to lock the triangle to the left edge */
-    padding-left: 1.5rem; /* NEW: Pushes the text over to make room for the triangle */
-    margin-bottom: 0.8rem;
-    line-height: 1.6;
-    color: #444;
-}
-
-/* NEW: The Hollow Triangle Bullet */
-.clean-list li::before {
-    content: "▷"; /* The hollow triangle character */
-    position: absolute;
-    left: 0;
-    top: 1px; /* Tweaks vertical alignment so it perfectly centers with the text */
-    color: green; /* Dark grey for Light Mode */
-    font-size: 1rem;
-    font-family: 'Courier New', Courier, monospace; /* Keeps it looking like a terminal */
-    font-weight: bold;
-}
-
-/* Turns the list triangles neon green in Dark Mode */
-body.classic-dark .clean-list li::before {
-    color: var(--accent-color);
-}
-
-.clean-list li strong {
-    color: #111;
 }
 
 /* --- Project cards (projects.js): a picture on top, joined to the card below it ---
@@ -1365,7 +1322,6 @@ body.classic-dark .tw {
 .t-grn { color: var(--t-grn); }
 .t-cyn { color: var(--t-cyn); }
 .t-yel { color: var(--t-yel); }
-.t-mag { color: var(--t-mag); }
 .t-red { color: var(--t-red); }
 .t-dim { color: var(--t-dim); }
 
@@ -2001,7 +1957,6 @@ body.terminal-active,
 body.terminal-active *,
 body.retro-active,
 body.retro-active *,
-.ascii-art,
 .donut-frame {
     -ms-overflow-style: none;
     scrollbar-width: none;
@@ -2011,7 +1966,6 @@ body.terminal-active::-webkit-scrollbar,
 body.terminal-active *::-webkit-scrollbar,
 body.retro-active::-webkit-scrollbar,
 body.retro-active *::-webkit-scrollbar,
-.ascii-art::-webkit-scrollbar,
 .donut-frame::-webkit-scrollbar {
     display: none;
 }

@@ -565,20 +565,7 @@
   box-shadow: var(--bevel-pressed);
 }
 
-/* ---- Window content: shared ------------------------------------------- */
-#retro-view .empty-hint {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 18px;
-  color: #6f6f6f;
-  font-size: 15px;
-  text-align: center;
-}
-
-/* List rows */
+/* ---- Window content: list rows ----------------------------------------- */
 #retro-view .listview {
   padding: 5px 4px;
 }
@@ -589,9 +576,6 @@
   padding: 4px 8px;
   color: #000;
   font-size: 16px;
-}
-#retro-view .lv-row[role='button'] {
-  cursor: var(--cursor);
 }
 #retro-view .lv-row .ic {
   flex: 0 0 auto;
@@ -613,22 +597,6 @@
   outline: 1px dotted #fff;
   outline-offset: -1px;
 }
-#retro-view .lv-group {
-  display: block;
-  margin: 8px 0 3px;
-  padding: 3px 6px;
-  background: var(--navy);
-  color: #fff;
-  font-size: 14px;
-  text-transform: uppercase;
-}
-#retro-view .lv-time {
-  display: inline-block;
-  min-width: 52px;
-  margin-right: 8px;
-  color: var(--navy);
-}
-#retro-view .lv-row.sel .lv-time,
 #retro-view .lv-row.sel .lv-sub {
   color: inherit;
 }
