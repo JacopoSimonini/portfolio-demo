@@ -1098,6 +1098,19 @@
     max-width: none;
     max-height: none;
   }
+  /* The welcome window stays a small centred dialog: with the desktop visible
+     around it, it clearly reads as a pop-up that can be closed */
+  #retro-view .win[data-win-id='welcome'] {
+    left: 50% !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%);
+    width: min(340px, calc(100vw - 40px)) !important;
+    height: min(390px, calc(100% - 48px)) !important;
+  }
+  #retro-view .win[data-win-id='welcome'] .wl-pic {
+    width: 80px;
+    height: 80px;
+  }
   #retro-view .win .rsz {
     display: none;
   }
