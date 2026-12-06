@@ -15,6 +15,10 @@
 //   cool      position in "The coolest" order (1 = coolest)
 //   featured  shown on the home page too
 window.SiteContent = {
+    // true: the "Featured" label on the cards of /projects marks the projects shown on Home.
+    // false: no label (Home still shows the projects with featured: true)
+    showFeaturedLabel: false,
+
     // Typewriter lines (home header, terminal, retro welcome, 3D LED board)
     phrases: [
         'Tech Enthusiast',

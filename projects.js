@@ -33,7 +33,10 @@
             </article>`;
     }
 
-    function renderProjectCard(p, { eyebrow = p.featured ? 'Featured' : '' } = {}) {
+    // The "Featured" label can be switched off in content.js (showFeaturedLabel)
+    const showFeaturedLabel = window.SiteContent?.showFeaturedLabel !== false;
+
+    function renderProjectCard(p, { eyebrow = p.featured && showFeaturedLabel ? 'Featured' : '' } = {}) {
         const fullId = `${p.id}-full`;
         return `
             <article class="project" id="project-${esc(p.id)}">
@@ -87,6 +90,11 @@
         const initial = SORTS[params.get('sort')] ? params.get('sort') : 'recent';
         if (select) {
             select.value = initial;
+            // Picked with the mouse or a finger: let go of the focus afterwards, so the
+            // green focus ring goes away. Keyboard users keep the focus (they need the ring).
+            let byPointer = false;
+            select.addEventListener('pointerdown', () => { byPointer = true; });
+            select.addEventListener('keydown', () => { byPointer = false; });
             select.addEventListener('change', () => {
                 draw(select.value);
                 const next = new URLSearchParams(location.search);
@@ -94,6 +102,7 @@
                 else next.set('sort', select.value);
                 const query = next.toString();
                 history.replaceState(null, '', location.pathname + (query ? `?${query}` : '') + location.hash);
+                if (byPointer) select.blur();
             });
         }
         draw(initial);
